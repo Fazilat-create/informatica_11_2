@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тренажёр: задание 13 ЕГЭ · IP-адреса и маски · 11 класс</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Nunito","Segoe UI",Arial,sans-serif;background:#FBF7F2;color:#2B2440;font-size:17px;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.2}
+h1{font-size:clamp(26px,5vw,38px)}
+h2{font-size:clamp(21px,3.6vw,27px)}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{position:sticky;top:0;z-index:30;background:#FBF7F2;border-bottom:1px solid #ECE4DA}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+.tl{font-weight:800;color:#e8741a}
+.sub{font-size:14px;color:#5D5672}
+.vchip{margin-left:auto;font-weight:800;font-size:14px;background:#1d2346;color:#fff;border-radius:999px;padding:4px 12px;display:none}
+.vchip.on{display:inline-block}
+@media (max-width:480px){.sub{display:none}.tl{font-size:15px}}
+main{padding:22px 0 60px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:800;color:#C9482A;text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.eyebrow span{color:#5D5672;background:#fff;border:1.5px solid #ECE4DA;border-radius:999px;padding:2px 10px;text-transform:none;letter-spacing:0}
+.lead{font-size:18px;color:#5D5672;margin-top:8px}
+.card{background:#fff;border-radius:20px;box-shadow:0 6px 24px rgba(60,40,120,.08);padding:20px;margin-top:18px}
+.card.soft{background:#fce3c6;box-shadow:none}
+.card.amber{background:#FFF4D1;box-shadow:none}
+.bn{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f58a27;color:#fff;font-weight:800;font-size:15px;margin-right:10px;vertical-align:2px}
+label.f{display:block;margin-top:12px}
+label.f>span,.lbl{display:block;font-weight:800;margin-bottom:5px}
+input[type=text]{width:100%;border:2px solid #ECE4DA;background:#fff;border-radius:12px;padding:10px 12px;font-size:16px;outline:none}
+input[type=text]:focus{border-color:#f58a27;box-shadow:0 0 0 4px #fce3c6}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.g2{grid-template-columns:1fr}}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:2px solid #ECE4DA;background:#fff;border-radius:14px;padding:10px 18px;font-weight:800;min-height:46px}
+.pill.sel{background:#f58a27;border-color:#f58a27;color:#fff}
+.small{font-size:14px;color:#5D5672}
+.mono{font-family:ui-monospace,Consolas,monospace}
+table.mk{border-collapse:separate;border-spacing:0;border:2px solid #f6c597;border-radius:14px;overflow:hidden;background:#fffaf3;width:100%;margin-top:8px}
+table.mk th,table.mk td{padding:4px 8px;text-align:center;font-size:15px;border-top:1.5px solid #f6d3b2}
+table.mk th{background:#f9c393;color:#4a2e14;border-top:none}
+table.mk td.s{font-weight:800;color:#e8741a}
+.algo{list-style:none;counter-reset:a;display:grid;gap:6px;margin-top:8px}
+.algo li{counter-increment:a;position:relative;padding:6px 10px 6px 42px;background:#fff;border-radius:12px}
+.algo li::before{content:counter(a);position:absolute;left:8px;top:6px;width:24px;height:24px;border-radius:50%;background:#f58a27;color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px}
+details.pv{margin-top:12px;background:#fff;border-radius:14px;padding:0 14px}
+details.pv summary{cursor:pointer;font-weight:800;padding:12px 0}
+/* черновик */
+.helper{display:grid;gap:10px;margin-top:10px}
+.helper .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.helper input{width:90px!important;text-align:center;font-family:ui-monospace,Consolas,monospace;font-weight:800}
+.helper select{border:2px solid #ECE4DA;border-radius:12px;padding:8px;font-family:ui-monospace,Consolas,monospace;font-weight:800;background:#fff}
+.helper .out{font-family:ui-monospace,Consolas,monospace;font-size:20px;font-weight:800;color:#2f5f9e;letter-spacing:2px}
+.helper .out2{font-weight:700}
+.helper .out2 b{color:#e8741a}
+/* задания */
+.qi{border:2px solid #ECE4DA;border-radius:16px;padding:14px;margin-top:12px}
+.qi.ok{border-color:#7cc36a;background:#F4FCF9}
+.qi.no{border-color:#e59a88;background:#FFF8F5}
+.lvl{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;background:#e6f0fa;color:#2f5f9e;margin-bottom:6px}
+.lvl.ege{background:#1d2346;color:#fff}
+.qq{font-weight:800;line-height:1.4}
+.qq .ip{font-family:ui-monospace,Consolas,monospace;background:#fce3c6;border-radius:6px;padding:0 6px;white-space:nowrap}
+.frg{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.frg span{border:2.5px solid #f6c597;background:#fff;border-radius:12px;padding:4px 12px;text-align:center}
+.frg span i{display:block;font-style:normal;font-size:12px;font-weight:800;color:#8a6a4a}
+.frg span b{font-family:ui-monospace,Consolas,monospace;font-size:22px}
+.ar{display:flex;gap:8px;margin-top:10px}
+.ar input{flex:1;min-width:0;font-family:ui-monospace,Consolas,monospace;font-weight:800}
+.go{border:none;border-radius:12px;padding:8px 16px;font-weight:800;background:#f58a27;color:#fff;white-space:nowrap}
+.fb{margin-top:8px;font-weight:800;min-height:1.4em}
+.fb.ok{color:#1F9E85}.fb.no{color:#C9482A}
+.lnk{border:none;background:none;color:#2f5f9e;font-weight:800;text-decoration:underline;padding:2px 0}
+.hint{margin-top:6px;background:#fff3c4;border-radius:12px;padding:8px 12px;display:none;line-height:1.35}
+.hint.on{display:block}
+.novar{color:#C9482A;font-weight:800;margin-top:10px}
+/* отправка */
+.status2{font-weight:700;font-size:15px}
+.status2.okk{color:#1F9E85}.status2.warn{color:#C9482A}
+.send{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.sbtn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:14px;padding:13px 20px;font-weight:800;font-size:16px;min-height:50px;text-decoration:none;color:#fff}
+.sbtn.tg{background:#229ED9}.sbtn.wa{background:#25A244}.sbtn.cp{background:#fff;color:#2B2440;border:2px solid #ECE4DA}
+.sbtn.off{opacity:.45;pointer-events:none}
+pre{white-space:pre-wrap;font-family:inherit;font-size:14px;padding-bottom:12px}
+textarea{width:100%;border:2px solid #ECE4DA;border-radius:12px;padding:10px;font-size:14px}
+.reset{background:none;border:0;color:#5D5672;text-decoration:underline;font-size:14px;margin-top:22px}
+.confirm{display:none;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.confirm.show{display:flex}
+.confirm button{border:0;border-radius:10px;padding:8px 14px;font-weight:800}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:#1d2346;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:50;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="tl">🌐 Информатика · 11 класс</span><span class="sub">Тренажёр ЕГЭ-13</span><span class="vchip" id="vchip"></span></div></header>
+<main class="wrap">
+  <div class="eyebrow">Тренажёр <span>около 15 минут</span></div>
+  <h1>Задание 13 ЕГЭ: IP-адреса и маски</h1>
+  <p class="lead">Пять заданий — от простого к экзаменационному. Ответ проверяется сразу. В конце отправь результат учителю.</p>
+
+  <div class="card">
+    <div class="g2">
+      <label class="f" style="margin-top:0"><span>Фамилия и имя</span><input type="text" data-k="name" placeholder="Иванов Иван" autocomplete="name"></label>
+      <label class="f" style="margin-top:0"><span>Класс</span><input type="text" data-k="cls" placeholder="11 А"></label>
+    </div>
+    <div style="margin-top:14px"><span class="lbl">Твой вариант <span class="small" style="font-weight:700">(назовёт учитель)</span></span>
+      <div class="pills" id="vars"></div></div>
+  </div>
+
+  <div class="card amber">
+    <h2>Шпаргалка</h2>
+    <ol class="algo">
+      <li>Где в маске <b>255</b> — число из IP переписываем, где <b>0</b> — пишем 0.</li>
+      <li>Другое число в маске → <b>шаг</b> = 256 − это число.</li>
+      <li>Делим 0–255 на куски по шагу, находим кусок с числом из IP и берём его <b>начало</b>.</li>
+      <li>Адресов в сети = 2 в степени «число нулей в маске». Если особое число маски последнее — это просто шаг.</li>
+    </ol>
+    <div style="overflow-x:auto"><table class="mk" style="min-width:520px"><tr><th>маска</th><th>255</th><th>254</th><th>252</th><th>248</th><th>240</th><th>224</th><th>192</th><th>128</th><th>0</th></tr>
+      <tr><th>шаг</th><td class="s">1</td><td class="s">2</td><td class="s">4</td><td class="s">8</td><td class="s">16</td><td class="s">32</td><td class="s">64</td><td class="s">128</td><td class="s">256</td></tr>
+      <tr><th>нулей</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr></table></div>
+    <details class="pv"><summary>🧮 Черновик-помощник</summary>
+      <div class="helper" style="padding-bottom:12px">
+        <div class="row"><span class="lbl" style="margin:0">Число → двоичное:</span><input type="text" id="hN" inputmode="numeric" placeholder="200"><span class="out" id="hB">— — — —</span></div>
+        <div class="row"><span class="lbl" style="margin:0">Число</span><input type="text" id="hX" inputmode="numeric" placeholder="77"><span class="lbl" style="margin:0">маска</span><select id="hM"><option>254</option><option>252</option><option>248</option><option>240</option><option selected>224</option><option>192</option><option>128</option></select></div>
+        <div class="out2" id="hR">Впиши число — покажу, в каком оно куске.</div>
+      </div></details>
+  </div>
+
+  <div class="card">
+    <h2><span class="bn">✍️</span>Задания</h2>
+    <p class="novar" id="novar">Сначала выбери вариант — вверху страницы.</p>
+    <div id="tasks"></div>
+  </div>
+
+  <div class="card soft">
+    <h2><span class="bn">📨</span>Отправь ответы учителю</h2>
+    <p class="status2" id="status" style="margin-top:10px"></p>
+    <div class="send">
+      <a class="sbtn tg" id="sTg" href="#" target="_blank" rel="noopener">✈️ Telegram</a>
+      <a class="sbtn wa" id="sWa" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <button class="sbtn cp" id="sCp" type="button">📋 Скопировать</button>
+    </div>
+    <p class="small" style="margin-top:10px" id="sendHint"></p>
+    <details class="pv"><summary>Посмотреть сообщение</summary><pre id="preview"></pre></details>
+    <div id="manualWrap" style="display:none;margin-top:10px"><span class="lbl">Не скопировалось? Выдели текст и скопируй вручную</span><textarea id="manual" readonly rows="8"></textarea></div>
+  </div>
+  <button class="reset" id="reset" type="button">Начать заново (всё стереть)</button>
+  <div class="confirm" id="confirm"><span class="small">Точно стереть все ответы?</span><button id="yesreset" type="button" style="background:#C9482A;color:#fff">Да, стереть</button><button id="noreset" type="button" style="background:#fff">Нет</button></div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===== Настройки для учителя =====
+   telegram — ваш username без @: кнопка откроет диалог с вами.
+   whatsapp — ваш номер только цифрами (например "79131234567").
+   Пустое поле — ученик сам выберет ваш чат. */
+const CONFIG={telegram:"",whatsapp:"",storageKey:"net-ege13-v1"};
+
+const $=(s,el=document)=>el.querySelector(s),$$=(s,el=document)=>[...el.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const has=v=>String(v??"").trim()!=="";
+const V=(v,d="—")=>has(v)?String(v).trim():d;
+const bin8=n=>n.toString(2).padStart(8,"0");
+const ipA=s=>s.split(".").map(Number);
+const andIP=(a,m)=>ipA(a).map((x,i)=>x&ipA(m)[i]).join(".");
+const zeros=m=>ipA(m).map(bin8).join("").split("").filter(c=>c==="0").length;
+const MASKS=[];for(let n=0;n<=32;n++){const m=n?((0xFFFFFFFF<<(32-n))>>>0):0;MASKS.push({n,s:[m>>>24,(m>>>16)&255,(m>>>8)&255,m&255].join(".")});}
+const fitMasks=(ip,net)=>MASKS.filter(M=>andIP(ip,M.s)===net);
+const normA=s=>String(s??"").toUpperCase().replace(/Ё/g,"Е").replace(/[^0-9A-ZА-Я.]/g,"");
+
+/* ===== Черновик ===== */
+function helper(){
+  const n=parseInt($("#hN").value);$("#hB").textContent=(n>=0&&n<=255)?bin8(n).replace(/(\d{4})/,"$1 "):"— — — —";
+  const x=parseInt($("#hX").value),m=+$("#hM").value,s=256-m;
+  if(!(x>=0&&x<=255)){$("#hR").textContent="Впиши число от 0 до 255 — покажу, в каком оно куске.";return;}
+  const a=Math.floor(x/s)*s;$("#hR").innerHTML=`Шаг = 256 − ${m} = <b>${s}</b>. Число ${x} лежит в куске <b>${a}–${a+s-1}</b> → начало <b>${a}</b>`;
+}
+["hN","hX"].forEach(id=>$("#"+id).oninput=helper);$("#hM").onchange=helper;
+
+/* ===== Варианты ===== */
+const VARS=[
+ {fr:{"А":".4","Б":"10.1","В":"5.6","Г":"23"},frA:"БГАВ",ip2:"192.168.3.150",m2:"255.255.255.192",ip3:"10.5.77.200",m3:"255.255.240.0",m4:"255.255.255.240",ip5:"150.10.54.7",net5:"150.10.48.0",q5:"min"},
+ {fr:{"А":"31","Б":"0.7","В":"172.","Г":".20"},frA:"ВАГБ",ip2:"10.0.5.99",m2:"255.255.255.224",ip3:"172.20.150.14",m3:"255.255.224.0",m4:"255.255.255.192",ip5:"200.15.170.99",net5:"200.15.160.0",q5:"max"},
+ {fr:{"А":"2.19","Б":".30","В":"14","Г":"85."},frA:"ГВАБ",ip2:"172.16.8.45",m2:"255.255.255.240",ip3:"192.168.199.3",m3:"255.255.248.0",m4:"255.255.255.248",ip5:"81.19.130.40",net5:"81.19.128.0",q5:"max"},
+ {fr:{"А":"59","Б":"4.7","В":".25","Г":"213."},frA:"ГАВБ",ip2:"192.168.20.210",m2:"255.255.255.248",ip3:"10.10.123.45",m3:"255.255.192.0",m4:"255.255.255.224",ip5:"95.161.77.200",net5:"95.161.72.0",q5:"min"}
+];
+const ip=s=>`<span class="ip">${s}</span>`;
+function tasksFor(v){
+  const fm=fitMasks(v.ip5,v.net5).map(M=>M.n);const a5=v.q5==="min"?Math.min(...fm):Math.max(...fm);
+  return [
+   {lvl:"восстанови IP",q:`Петя записал IP-адрес, а листок порвался на 4 кусочка. Восстанови адрес и запиши буквы кусочков по порядку.<div class="frg">${Object.entries(v.fr).map(([k,t])=>`<span><i>${k}</i><b>${esc(t)}</b></span>`).join("")}</div>`,
+    a:v.frA,ph:"Например: БВАГ",hint:"Числа в IP — от 0 до 255, их ровно 4, число не начинается с 0. Кусок, который начинается с точки, не может стоять первым."},
+   {lvl:"адрес сети",q:`IP-адрес ${ip(v.ip2)}, маска ${ip(v.m2)}. Найди адрес сети.`,a:andIP(v.ip2,v.m2),ph:"Например: 192.168.1.0",
+    hint:`Особое число маски — последнее: ${ipA(v.m2)[3]}. Шаг = 256 − ${ipA(v.m2)[3]} = ${256-ipA(v.m2)[3]}. В каком куске число ${ipA(v.ip2)[3]}?`},
+   {lvl:"адрес сети посложнее",q:`IP-адрес ${ip(v.ip3)}, маска ${ip(v.m3)}. Найди адрес сети.`,a:andIP(v.ip3,v.m3),ph:"Например: 10.0.0.0",
+    hint:`Особое число маски — третье: ${ipA(v.m3)[2]}, шаг ${256-ipA(v.m3)[2]}. Ищем кусок для числа ${ipA(v.ip3)[2]}. После особого числа в маске 0 → последнее число адреса сети тоже 0.`},
+   {lvl:"сколько адресов",q:`Маска сети ${ip(v.m4)}. Сколько IP-адресов в этой сети?`,a:String(2**zeros(v.m4)),ph:"Число",
+    hint:`Переведи ${ipA(v.m4)[3]} в двоичную и посчитай нули. Адресов = 2 в степени «число нулей». Или посмотри шаг в таблице.`},
+   {lvl:"как в ЕГЭ ⭐",ege:1,q:`Для узла с IP-адресом ${ip(v.ip5)} адрес сети равен ${ip(v.net5)}. ${fm.length>1?`Чему равно ${v.q5==="min"?"наименьшее":"наибольшее"} возможное количество единиц в маске?`:"Сколько единиц в маске этой сети?"}`,a:String(a5),ph:"Число",
+    hint:`Первые два числа совпали → в маске 255.255. Последнее в адресе сети 0 → в маске 0. Третье: из ${ipA(v.ip5)[2]} получилось ${ipA(v.net5)[2]} — подбери шаги, при которых кусок начинается с ${ipA(v.net5)[2]} и содержит ${ipA(v.ip5)[2]}. Единиц = 16 + единицы третьего числа.`}
+  ];
+}
+
+/* ===== Состояние ===== */
+const blank=()=>({name:"",cls:"",v:0,ans:{}});
+let S=blank();
+function load(){try{const r=localStorage.getItem(CONFIG.storageKey);if(r)S=Object.assign(blank(),JSON.parse(r));}catch(e){}}
+function save(){try{localStorage.setItem(CONFIG.storageKey,JSON.stringify(S));}catch(e){}}
+function renderVars(){
+  $("#vars").innerHTML=VARS.map((x,i)=>`<button type="button" class="pill ${S.v===i+1?"sel":""}" data-v="${i+1}">Вариант ${i+1}</button>`).join("");
+  $$("#vars .pill").forEach(b=>b.onclick=()=>{const nv=+b.dataset.v;if(nv!==S.v){S.v=nv;S.ans={};save();}renderVars();renderTasks();upd();});
+  const c=$("#vchip");c.textContent=S.v?"Вариант "+S.v:"";c.classList.toggle("on",!!S.v);
+}
+function renderTasks(){
+  $("#novar").style.display=S.v?"none":"";
+  if(!S.v){$("#tasks").innerHTML="";return;}
+  const T=tasksFor(VARS[S.v-1]);
+  $("#tasks").innerHTML=T.map((t,i)=>{const a=S.ans[i]||{};return `<div class="qi ${a.checked?(a.ok?"ok":"no"):""}"><span class="lvl ${t.ege?"ege":""}">${i+1} · ${t.lvl}</span><div class="qq">${t.q}</div>
+    <div class="ar"><input type="text" data-i="${i}" value="${esc(a.v||"")}" placeholder="${t.ph}" autocomplete="off" autocapitalize="characters"><button type="button" class="go" data-i="${i}">Проверить</button></div>
+    <div class="fb ${a.checked?(a.ok?"ok":"no"):""}">${a.checked?(a.ok?"✓ Верно!":"✗ Неверно — попробуй ещё раз"):""}${a.tries>1&&a.ok?` <span class="small">(с ${a.tries}-й попытки)</span>`:""}</div>
+    <button type="button" class="lnk" data-h="${i}">Подсказка</button><div class="hint" id="h${i}">${t.hint}</div></div>`;}).join("");
+  const check=i=>{const v=$(`#tasks input[data-i="${i}"]`).value;if(!has(v))return;const a=S.ans[i]||{tries:0};
+    if(a.ok&&normA(a.v)===normA(v))return;a.tries=(a.tries||0)+1;a.v=v;a.checked=true;a.ok=normA(v)===normA(T[i].a);S.ans[i]=a;save();renderTasks();upd();};
+  $$("#tasks input").forEach(inp=>{inp.oninput=()=>{const i=+inp.dataset.i;const a=S.ans[i]||{tries:0};a.v=inp.value;a.checked=false;S.ans[i]=a;save();upd();};
+    inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();check(+inp.dataset.i);}};});
+  $$("#tasks .go").forEach(b=>b.onclick=()=>check(+b.dataset.i));
+  $$("#tasks [data-h]").forEach(b=>b.onclick=()=>{$("#h"+b.dataset.h).classList.toggle("on");const a=S.ans[+b.dataset.h]||{tries:0};a.hint=true;S.ans[+b.dataset.h]=a;save();upd();});
+}
+function message(){
+  const L=[`🌐 Тренажёр ЕГЭ-13 (IP-адреса и маски)`,`${V(S.name,"Имя не указано")}, ${V(S.cls,"класс ?")} — вариант ${S.v||"?"}`,""];let ok=0;
+  for(let i=0;i<5;i++){const a=S.ans[i]||{};if(a.ok)ok++;
+    L.push(`${i+1}) ${V(a.v)} ${a.checked?(a.ok?"✓":"✗"):(has(a.v)?"(не проверен)":"")}${a.tries>1?` · попыток: ${a.tries}`:""}${a.hint?" · с подсказкой":""}`.trim());}
+  L.push("",`Верно: ${ok} из 5`);return L.join("\n");
+}
+function upd(){
+  const m=[];if(!has(S.name))m.push("фамилия и имя");if(!has(S.cls))m.push("класс");if(!S.v)m.push("вариант");
+  const done=[0,1,2,3,4].filter(i=>(S.ans[i]||{}).checked).length;if(S.v&&done<5)m.push(`задания проверены: ${done} из 5`);
+  const el=$("#status");el.className="status2 "+(m.length?"warn":"okk");
+  el.textContent=m.length?"Ещё не готово: "+m.join(", ")+".":"Всё готово — отправляй учителю!";
+  const txt=message(),enc=encodeURIComponent(txt);
+  $("#sTg").href=CONFIG.telegram?`https://t.me/${CONFIG.telegram}?text=${enc}`:`https://t.me/share/url?url=${enc}`;
+  $("#sWa").href=CONFIG.whatsapp?`https://wa.me/${CONFIG.whatsapp}?text=${enc}`:`https://wa.me/?text=${enc}`;
+  const off=!has(S.name)||!S.v;["sTg","sWa"].forEach(id=>$("#"+id).classList.toggle("off",off));
+  $("#sendHint").textContent=off?"Кнопки включатся, когда впишешь имя и выберешь вариант.":
+    (CONFIG.telegram||CONFIG.whatsapp?"Откроется чат с учителем и готовое сообщение — нажми «Отправить».":"Откроется мессенджер с готовым сообщением — выбери чат с учителем и нажми «Отправить».");
+  $("#preview").textContent=txt;
+}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("show"),2800);}
+$("#sCp").onclick=async()=>{const txt=message();
+  try{await navigator.clipboard.writeText(txt);toast("Скопировано! Вставь в личные сообщения учителю");}
+  catch(e){const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();
+    let ok=false;try{ok=document.execCommand("copy");}catch(e2){}ta.remove();
+    if(ok)toast("Скопировано! Вставь в личные сообщения учителю");else{$("#manualWrap").style.display="";$("#manual").value=txt;$("#manual").select();}}};
+$("#reset").onclick=()=>$("#confirm").classList.add("show");
+$("#noreset").onclick=()=>$("#confirm").classList.remove("show");
+$("#yesreset").onclick=()=>{try{localStorage.removeItem(CONFIG.storageKey);}catch(e){}S=blank();$("#confirm").classList.remove("show");init();scrollTo(0,0);};
+function init(){
+  $$("input[data-k]").forEach(el=>{el.value=S[el.dataset.k]??"";el.oninput=()=>{S[el.dataset.k]=el.value;save();upd();};});
+  renderVars();renderTasks();upd();
+}
+load();init();
+</script>
+</body>
+</html>
