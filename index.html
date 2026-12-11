@@ -71,7 +71,9 @@ const SECTIONS=[
     {title:"Интернет как глобальная информационная система",desc:"WWW, доменные имена, DNS и URL. Устройство веб-страниц: HTML, CSS, JavaScript, гиперссылки, cookies и кэш. Практическая работа: создание сайта и моделирование его публикации.",status:"now",
      lesson:"internet-lesson.html",
      practice:"internet-workbook.html",
-     practiceLabel:"📒 Рабочая тетрадь"}
+     practiceLabel:"📒 Рабочая тетрадь",
+     test:"internet-test.html",
+     testLabel:"✅ Тест по двум темам"}
   ]}
 ];
 
@@ -82,6 +84,7 @@ document.getElementById("root").innerHTML=SECTIONS.map(s=>`<h2 class="sec">${esc
     const b=[t.lesson&&`<a class="btn l" href="${esc(t.lesson)}">📽️ Урок</a>`,
              t.hw&&`<a class="btn h" href="${esc(t.hw)}">📝 Домашка</a>`,
              t.practice&&`<a class="btn p" href="${esc(t.practice)}">${esc(t.practiceLabel||"💻 Практика")}</a>`,
+             t.test&&`<a class="btn h" href="${esc(t.test)}">${esc(t.testLabel||"✅ Тест")}</a>`,
              t.ege&&`<a class="btn p" href="${esc(t.ege)}">🎯 ${t.ege.includes("13")?"Тренажёр ЕГЭ-13":"Практикум ЕГЭ"}</a>`].filter(Boolean).join("");
     return `<div class="topic ${soon?"soon":""}"><div class="n">${k}</div><div><h3>${esc(t.title)}${t.status==="now"?'<span class="badge now">сейчас</span>':soon?'<span class="badge soon">скоро</span>':t.status==="done"?'<span class="badge soon">пройдена</span>':""}</h3>${t.desc?`<p>${esc(t.desc)}</p>`:""}${b?`<div class="btns">${b}</div>`:""}</div></div>`;}).join("")+"</div>").join("");
 </script>
