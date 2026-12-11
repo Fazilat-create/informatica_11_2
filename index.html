@@ -65,9 +65,13 @@ const SECTIONS=[
      hw:"dbms.html#dz",
      ege:"db-ege3-2.html"}]},
   {title:"Компьютерные сети",note:"глава 4",topics:[
-    {title:"Основы построения компьютерных сетей. Службы Интернета",desc:"Сети и топологии, пакеты и протоколы, службы Интернета и DNS. IP-адрес и маска, адрес сети. Задание 13 ЕГЭ.",status:"now",
+    {title:"Основы построения компьютерных сетей. Службы Интернета",desc:"Сети и топологии, пакеты и протоколы, службы Интернета и DNS. IP-адрес и маска, адрес сети. Задание 13 ЕГЭ.",status:"done",
      lesson:"net.html",
-     ege:"net-ege13.html"}
+     ege:"net-ege13.html"},
+    {title:"Интернет как глобальная информационная система",desc:"WWW, доменные имена, DNS и URL. Устройство веб-страниц: HTML, CSS, JavaScript, гиперссылки, cookies и кэш. Практическая работа: создание сайта и моделирование его публикации.",status:"now",
+     lesson:"internet-lesson.html",
+     practice:"internet-workbook.html",
+     practiceLabel:"📒 Рабочая тетрадь"}
   ]}
 ];
 
@@ -77,7 +81,7 @@ document.getElementById("root").innerHTML=SECTIONS.map(s=>`<h2 class="sec">${esc
   s.topics.map(t=>{k++;const soon=t.status==="soon";
     const b=[t.lesson&&`<a class="btn l" href="${esc(t.lesson)}">📽️ Урок</a>`,
              t.hw&&`<a class="btn h" href="${esc(t.hw)}">📝 Домашка</a>`,
-             t.practice&&`<a class="btn p" href="${esc(t.practice)}">💻 Практика</a>`,
+             t.practice&&`<a class="btn p" href="${esc(t.practice)}">${esc(t.practiceLabel||"💻 Практика")}</a>`,
              t.ege&&`<a class="btn p" href="${esc(t.ege)}">🎯 ${t.ege.includes("13")?"Тренажёр ЕГЭ-13":"Практикум ЕГЭ"}</a>`].filter(Boolean).join("");
     return `<div class="topic ${soon?"soon":""}"><div class="n">${k}</div><div><h3>${esc(t.title)}${t.status==="now"?'<span class="badge now">сейчас</span>':soon?'<span class="badge soon">скоро</span>':t.status==="done"?'<span class="badge soon">пройдена</span>':""}</h3>${t.desc?`<p>${esc(t.desc)}</p>`:""}${b?`<div class="btns">${b}</div>`:""}</div></div>`;}).join("")+"</div>").join("");
 </script>
