@@ -28,6 +28,11 @@ h1{font-family:"PT Serif",Georgia,serif;font-size:clamp(30px,6vw,48px);line-heig
 .btn.l{background:#1d2346;color:#fff}
 .btn.h{background:#f58a27;color:#fff}
 .btn.p{background:#fff;color:#1d2346;border:2px solid #f1d6b6}
+.topic.control{background:linear-gradient(135deg,#fff1dd,#fffaf3 68%);border-color:#f58a27;box-shadow:0 6px 24px #e6a05424}
+.topic.control .n{background:#1d2346}
+.btn.pdf{background:#fff;color:#8e4820;border:2px solid #efc8a4;font-size:14px;padding:8px 13px}
+.btn.pdf:hover{border-color:#f58a27;background:#fff2df}
+.pdf-label{flex-basis:100%;font-size:13px;font-weight:800;color:#8a6a4a;margin-top:3px}
 .topic.soon{background:#fdf7ee;border-style:dashed;border-color:#ecd2b4}
 .topic.soon .n{background:#ecd2b4;color:#8a6a4a}
 .badge{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:3px}
@@ -41,7 +46,7 @@ h1{font-family:"PT Serif",Georgia,serif;font-size:clamp(30px,6vw,48px);line-heig
 <div class="wrap">
   <span class="tag">🗄️ Информатика · 11 класс</span>
   <h1>Уроки и домашние задания</h1>
-  <p class="lead">Здесь собраны все темы: презентации к урокам и домашние задания. Новые темы появляются по мере прохождения.</p>
+  <p class="lead">Здесь собраны презентации к урокам, домашние задания и контрольные работы.</p>
 
   <div id="root"></div>
   <p class="foot">Домашнее задание открывай в обычном браузере (Chrome, Safari, Яндекс), а не внутри мессенджера — так ответы не потеряются.</p>
@@ -76,7 +81,11 @@ const SECTIONS=[
      testLabel:"✅ Тест по двум темам"}
   ]},
   {title:"Основы социальной информатики",note:"",topics:[
-    {title:"Информационное общество. Информационное право и информационная безопасность",desc:"Профессии и технологии, цифровые права, защита информации. Мини-проект на выбор, самостоятельная работа и чек-лист к контрольной.",status:"now",lesson:"society-lesson.html",practice:"society-workbook.html",practiceLabel:"📒 Проект и самостоятельная"}
+    {title:"Информационное общество. Информационное право и информационная безопасность",desc:"Профессии и технологии, цифровые права, защита информации. Мини-проект на выбор, самостоятельная работа и чек-лист к контрольной.",status:"done",lesson:"society-lesson.html",practice:"society-workbook.html",practiceLabel:"📒 Проект и самостоятельная"}
+  ]},
+  {title:"Контрольная работа",note:"2 четверть",topics:[
+    {title:"Четвертная контрольная работа",desc:"45 минут · 16 заданий · 28 баллов. Выполните работу и сдайте фото на платформу Umaclass по окончании урока.",status:"now",control:"kontrolnaya-11.html",
+     pdfs:[{href:"kontrolnaya-11.pdf",label:"Русский"},{href:"kontrolnaya-11-en.pdf",label:"English"},{href:"kontrolnaya-11-az.pdf",label:"Azərbaycan dili"}]}
   ]}
 ];
 
@@ -84,12 +93,14 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 let k=0;
 document.getElementById("root").innerHTML=SECTIONS.map(s=>`<h2 class="sec">${esc(s.title)}${s.note?`<small>${esc(s.note)}</small>`:""}</h2><div class="list">`+
   s.topics.map(t=>{k++;const soon=t.status==="soon";
-    const b=[t.lesson&&`<a class="btn l" href="${esc(t.lesson)}">📽️ Урок</a>`,
+    const b=[t.control&&`<a class="btn l" href="${esc(t.control)}">📝 Открыть контрольную работу</a>`,
+             t.pdfs&&`<span class="pdf-label">Скачать PDF</span>`+t.pdfs.map(p=>`<a class="btn pdf" href="${esc(p.href)}" download>↓ ${esc(p.label)} · PDF</a>`).join(""),
+             t.lesson&&`<a class="btn l" href="${esc(t.lesson)}">📽️ Урок</a>`,
              t.hw&&`<a class="btn h" href="${esc(t.hw)}">📝 Домашка</a>`,
              t.practice&&`<a class="btn p" href="${esc(t.practice)}">${esc(t.practiceLabel||"💻 Практика")}</a>`,
              t.test&&`<a class="btn h" href="${esc(t.test)}">${esc(t.testLabel||"✅ Тест")}</a>`,
              t.ege&&`<a class="btn p" href="${esc(t.ege)}">🎯 ${t.ege.includes("13")?"Тренажёр ЕГЭ-13":"Практикум ЕГЭ"}</a>`].filter(Boolean).join("");
-    return `<div class="topic ${soon?"soon":""}"><div class="n">${k}</div><div><h3>${esc(t.title)}${t.status==="now"?'<span class="badge now">сейчас</span>':soon?'<span class="badge soon">скоро</span>':t.status==="done"?'<span class="badge soon">пройдена</span>':""}</h3>${t.desc?`<p>${esc(t.desc)}</p>`:""}${b?`<div class="btns">${b}</div>`:""}</div></div>`;}).join("")+"</div>").join("");
+    return `<div class="topic ${soon?"soon":""} ${t.control?"control":""}"><div class="n">${k}</div><div><h3>${esc(t.title)}${t.status==="now"?'<span class="badge now">сейчас</span>':soon?'<span class="badge soon">скоро</span>':t.status==="done"?'<span class="badge soon">пройдена</span>':""}</h3>${t.desc?`<p>${esc(t.desc)}</p>`:""}${b?`<div class="btns">${b}</div>`:""}</div></div>`;}).join("")+"</div>").join("");
 </script>
 </body>
 </html>
